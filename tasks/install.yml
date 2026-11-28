@@ -124,6 +124,9 @@
     mode: "0644"
   register: ddclient_systemd_service_result
 
+- name: Determine whether ddclient container is stale
+  ansible.builtin.include_tasks: "{{ role_path }}/tasks/util/determine_container_staleness.yml"
+
 - name: Determine whether ddclient needs a restart
   ansible.builtin.set_fact:
     ddclient_restart_necessary: >-
@@ -134,4 +137,5 @@
         or ddclient_container_image_pull_result_ansible_module.changed | default(false)
         or ddclient_container_image_pull_result_command.changed | default(false)
         or ddclient_container_image_build_result.changed | default(false)
+        or ddclient_container_stale | bool
       }}
