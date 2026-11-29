@@ -137,6 +137,8 @@
         or ddclient_container_image_pull_result_ansible_module.changed | default(false)
         or ddclient_container_image_pull_result_command.changed | default(false)
         or ddclient_container_image_build_result.changed | default(false)
+        or ddclient_network_creation_result_ansible_module.changed | default(false)
+        or ddclient_network_creation_result_command.changed | default(false)
         or ddclient_systemd_service_result.changed | default(false)
         or ddclient_container_stale | bool
       }}
