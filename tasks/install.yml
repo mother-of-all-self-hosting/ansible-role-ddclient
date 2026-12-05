@@ -17,8 +17,8 @@
     owner: "{{ ddclient_uid }}"
     group: "{{ ddclient_gid }}"
   with_items:
-    - {path: "{{ ddclient_base_path }}", mode: "0750"}
-    - {path: "{{ ddclient_config_path }}", mode: "0700"}
+    - { path: "{{ ddclient_base_path }}", mode: "0750" }
+    - { path: "{{ ddclient_config_path }}", mode: "0700" }
 
 - name: Ensure ddclient support file installed
   ansible.builtin.template:
@@ -31,12 +31,11 @@
     - env
   register: ddclient_support_files_result
 
-# Matches the mode the container image sets; see "Ensure ddclient paths exist".
 - name: Ensure ddclient ddclient.conf installed
   ansible.builtin.template:
     src: "{{ role_path }}/templates/ddclient.conf.j2"
     dest: "{{ ddclient_config_path }}/ddclient.conf"
-    mode: "0600"
+    mode: "0600"  # Matches the mode the container image sets
     owner: "{{ ddclient_uid }}"
     group: "{{ ddclient_gid }}"
   register: ddclient_config_file_result
