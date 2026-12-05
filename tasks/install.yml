@@ -92,7 +92,7 @@
     - name: Ensure ddclient container image is built
       community.docker.docker_image_build:
         name: "{{ ddclient_container_image_self_build_name }}"
-        dockerfile: Dockerfile
+        dockerfile: "{{ ddclient_container_image_self_build_dockerfile }}"
         path: "{{ ddclient_container_image_self_build_src_files_path }}"
         pull: true
         args:
