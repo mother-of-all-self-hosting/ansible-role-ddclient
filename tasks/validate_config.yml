@@ -43,3 +43,4 @@
   with_items: "{{ ddclient_domain_configurations }}"
   loop_control:
     loop_var: configuration
+  no_log: true  # Hide passwords and API keys
